@@ -5,6 +5,7 @@ Uses MUSE2API_KEY from the environment (never printed, never written to disk).
 Flow: keyframe image -> 6 video clips chained by last-frame reference ->
 results.json written after every milestone.
 """
+import base64
 import json
 import os
 import sys
@@ -62,6 +63,22 @@ def filename_from_url(url):
     return url.split("/v1/media/")[-1].split("?")[0]
 
 
+MIME_BY_EXT = {".jpg": "image/jpeg", ".jpeg": "image/jpeg",
+               ".png": "image/png", ".webp": "image/webp"}
+
+
+def media_data_uri(filename):
+    """Fetch a media-library file from the local bridge (media GET needs no
+    auth) and return it as a base64 data URI. The bridge rejects private/
+    localhost reference URLs, so refs must travel as data URIs."""
+    req = urllib.request.Request(BASE + "/v1/media/" + filename)
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        data = resp.read()
+    ext = os.path.splitext(filename)[1].lower()
+    mime = MIME_BY_EXT.get(ext, "image/jpeg")
+    return f"data:{mime};base64," + base64.b64encode(data).decode()
+
+
 def gen_keyframe(prompt):
     task = call("POST", "/v1/images/tasks",
                 {"prompt": prompt, "aspect_ratio": "9:16", "response_format": "url"})
@@ -103,11 +120,11 @@ def gen_video(n, prompt, ref_url):
     raise RuntimeError(f"clip {n} timeout")
 
 
-def last_frame(fname):
+def last_frame_ref(fname):
     out = call("POST", "/v1/frame", {"file": fname, "at": "end"})
     fn = out.get("filename")
     log(f"frame from {fname}: {fn}")
-    return f"{BASE}/v1/media/{fn}"
+    return media_data_uri(fn)
 
 
 def main():
@@ -121,23 +138,49 @@ def main():
     style = spec["style_block"]
     neg = spec["negative"]
 
+    # Resume support: reuse keyframe / finished clips from a previous run.
+    prev = {}
+    if os.path.exists(RESULTS):
+        try:
+            with open(RESULTS) as f:
+                prev = json.load(f)
+        except Exception:
+            prev = {}
+    done_clips = {c["n"]: c for c in prev.get("clips", []) if c.get("file")}
+    if done_clips:
+        results["clips"] = sorted(done_clips.values(), key=lambda c: c["n"])
+        log(f"resume: reusing {len(done_clips)} finished clips")
+
     results["status"] = "keyframe"
     save()
     ref_url = None
-    try:
-        kf = gen_keyframe(style + " " + spec["keyframe_prompt"] + " " + neg)
-        results["keyframe"] = kf
-        ref_url = kf if kf.startswith("http") else BASE + kf
-        if ref_url.startswith(BASE + "http"):
-            ref_url = kf
-    except Exception as e:  # keyframe is a bonus anchor; text lock still works
-        log(f"keyframe error (continuing without): {e}")
-        results["errors"].append(f"keyframe: {e}")
+    if prev.get("keyframe"):
+        results["keyframe"] = prev["keyframe"]
+        try:
+            ref_url = media_data_uri(filename_from_url(prev["keyframe"]))
+            log("resume: reusing existing keyframe")
+        except Exception as e:
+            log(f"keyframe reuse failed (continuing without): {e}")
+    else:
+        try:
+            kf = gen_keyframe(style + " " + spec["keyframe_prompt"] + " " + neg)
+            results["keyframe"] = kf
+            ref_url = media_data_uri(filename_from_url(kf))
+        except Exception as e:  # keyframe is a bonus anchor; text lock still works
+            log(f"keyframe error (continuing without): {e}")
+            results["errors"].append(f"keyframe: {e}")
     results["status"] = "videos"
     save()
 
     for clip in spec["clips"]:
         n = clip["n"]
+        if n in done_clips:
+            try:
+                ref_url = last_frame_ref(done_clips[n]["file"])
+            except Exception as e:
+                log(f"frame extract error (next clip without ref): {e}")
+                ref_url = None
+            continue
         full_prompt = f"{style} {clip['prompt']} {clip['audio']} {neg}"
         entry = {"n": n, "file": None, "attempts": 0}
         last_err = None
@@ -160,7 +203,7 @@ def main():
         save()
         if entry.get("file"):
             try:
-                ref_url = last_frame(entry["file"])
+                ref_url = last_frame_ref(entry["file"])
             except Exception as e:
                 log(f"frame extract error (next clip without ref): {e}")
                 ref_url = None
