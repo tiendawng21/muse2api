@@ -1,0 +1,42 @@
+{
+ "status": "all_done",
+ "keyframe": "/v1/media/bb6b5b30282e452189bb13392b32d6ae.webp",
+ "clips": [
+  {
+   "n": 1,
+   "file": "bc49c6d7ff4c47b3b59ef6bab5175260.mp4",
+   "attempts": 1
+  },
+  {
+   "n": 2,
+   "file": "0a5b2ef202a242608818bbea89174152.mp4",
+   "attempts": 1
+  },
+  {
+   "n": 3,
+   "file": "9b56c4a25af34f5d93435dc5ad52dcb1.mp4",
+   "attempts": 1
+  },
+  {
+   "n": 4,
+   "file": "8b97020210b54519b81af6d255f7d21c.mp4",
+   "attempts": 1
+  },
+  {
+   "n": 5,
+   "file": "d4fe7e4eb5f94b92a387824b28d84ae7.mp4",
+   "attempts": 1
+  },
+  {
+   "n": 6,
+   "file": "83be40045c6a4ac39ccb958faae2eb3d.mp4",
+   "attempts": 1
+  },
+  {
+   "n": 7,
+   "file": "48bbb4cdf09b40ff960671df2c0016aa.mp4",
+   "attempts": 1
+  }
+ ],
+ "errors": []
+}
