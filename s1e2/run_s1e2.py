@@ -28,22 +28,45 @@ def save():
 
 
 def push_results():
-    """Push results.json to the s1e1-production branch so the production
-    room can follow progress in near real time. Best effort only."""
+    """Push results.json onto the s1e1-production branch via a temp
+    worktree based on the REMOTE branch tip (the codespace checkout sits
+    on main, which is behind the branch, so a plain push is rejected as
+    non-fast-forward). Best effort only."""
+    import shutil
     import subprocess
     repo = os.path.dirname(HERE)
+    tmp = "/tmp/prod-wt-s1e2"
     try:
-        subprocess.run(["git", "-C", repo, "add", "s1e2/results.json"],
+        subprocess.run(["git", "-C", repo, "fetch", "origin",
+                        "s1e1-production"], capture_output=True, timeout=60)
+        subprocess.run(["git", "-C", repo, "worktree", "remove", "--force",
+                        tmp], capture_output=True, timeout=30)
+        r = subprocess.run(["git", "-C", repo, "worktree", "add", tmp,
+                            "origin/s1e1-production"],
+                           capture_output=True, timeout=60)
+        if r.returncode != 0:
+            log("push_results: worktree add failed")
+            return
+        dest_dir = os.path.join(tmp, "s1e2")
+        os.makedirs(dest_dir, exist_ok=True)
+        shutil.copyfile(RESULTS, os.path.join(dest_dir, "results.json"))
+        subprocess.run(["git", "-C", tmp, "add", "s1e2/results.json"],
                        capture_output=True, timeout=30)
-        subprocess.run(["git", "-C", repo, "-c", "user.email=room@local",
+        subprocess.run(["git", "-C", tmp, "-c", "user.email=room@local",
                         "-c", "user.name=production-room", "commit",
                         "-m", "s1e2 progress", "--only", "s1e2/results.json"],
                        capture_output=True, timeout=30)
-        subprocess.run(["git", "-C", repo, "push", "origin",
+        subprocess.run(["git", "-C", tmp, "push", "origin",
                         "HEAD:s1e1-production"],
                        capture_output=True, timeout=60)
     except Exception as e:
         log(f"push_results failed (ignored): {e}")
+    finally:
+        try:
+            subprocess.run(["git", "-C", repo, "worktree", "remove",
+                            "--force", tmp], capture_output=True, timeout=30)
+        except Exception:
+            pass
 
 
 def log(msg):
