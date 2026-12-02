@@ -177,8 +177,9 @@ def main():
         save(state)
 
     # clip 5 <- last frame of the NEW clip 4
+    # /v1/frame takes a bare FILENAME, not a /v1/media/ path (400 otherwise)
     if 5 not in done:
-        frame4 = last_frame("/v1/media/" + done[4]["file"])
+        frame4 = last_frame(done[4]["file"])
         ref = media_data_uri(frame4 if frame4.startswith("/v1/media/")
                              else "/v1/media/" + frame4.rsplit("/", 1)[-1])
         for attempt in range(1, 4):
