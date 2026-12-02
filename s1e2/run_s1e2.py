@@ -229,7 +229,8 @@ def main():
                 ref_url = None
 
     done = sum(1 for c in results["clips"] if c.get("file"))
-    results["status"] = "all_done" if done == len(spec["clips"]) else f"partial_{done}_of_{len(spec["clips"])}"
+    total = len(spec["clips"])
+    results["status"] = "all_done" if done == total else f"partial_{done}_of_{total}"
     save()
     log(f"FINISHED status={results['status']}")
 
