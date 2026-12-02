@@ -24,6 +24,26 @@ results = {"status": "starting", "keyframe": None, "clips": [], "errors": []}
 def save():
     with open(RESULTS, "w") as f:
         json.dump(results, f, indent=1)
+    push_results()
+
+
+def push_results():
+    """Push results.json to the s1e1-production branch so the production
+    room can follow progress in near real time. Best effort only."""
+    import subprocess
+    repo = os.path.dirname(HERE)
+    try:
+        subprocess.run(["git", "-C", repo, "add", "s1e1/results.json"],
+                       capture_output=True, timeout=30)
+        subprocess.run(["git", "-C", repo, "-c", "user.email=room@local",
+                        "-c", "user.name=production-room", "commit",
+                        "-m", "s1e1 progress", "--only", "s1e1/results.json"],
+                       capture_output=True, timeout=30)
+        subprocess.run(["git", "-C", repo, "push", "origin",
+                        "HEAD:s1e1-production"],
+                       capture_output=True, timeout=60)
+    except Exception as e:
+        log(f"push_results failed (ignored): {e}")
 
 
 def log(msg):
