@@ -1,6 +1,12 @@
 {
  "status": "videos",
  "keyframe": "/v1/media/fc34ac9921ea4faaa0de882c0c4de92b.webp",
- "clips": [],
+ "clips": [
+  {
+   "n": 1,
+   "file": "b47b408e5cfb4c998644040237b5fd04.mp4",
+   "attempts": 1
+  }
+ ],
  "errors": []
 }
