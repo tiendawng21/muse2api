@@ -55,6 +55,20 @@
       "size_bytes": 2311774,
       "result_url": "/v1/media/e5d871c8e2b54969ad848c19cdd021e0.mp4",
       "error": null
+    },
+    {
+      "shot": "clip1-s2b",
+      "task_id": "task_49d5de13e6ee487f8ce6",
+      "status": "ok",
+      "requested_duration": 3,
+      "duration": 3,
+      "output_duration": 3.0,
+      "width": 720,
+      "height": 1280,
+      "file": "clip1-s2b.mp4",
+      "size_bytes": 1368534,
+      "result_url": "/v1/media/6a850e4424dc4d89a0415b47bb3abcb9.mp4",
+      "error": null
     }
   ]
 }
