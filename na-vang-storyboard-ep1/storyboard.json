@@ -158,17 +158,23 @@
       "error": null
     },
     "clip3-f3": {
-      "status": "failed",
+      "status": "ok",
       "model": "gpt-image-2",
       "file": "clip3-f3.png",
       "refs": [
+        "na",
+        "di-tu"
+      ],
+      "refs_used": [
         "na"
       ],
-      "refs_used": null,
-      "size_bytes": null,
-      "dimensions": null,
+      "size_bytes": 2438861,
+      "dimensions": [
+        1024,
+        1536
+      ],
       "url": null,
-      "error": "HTTP 400: {\"error\":{\"message\":\"非常抱歉，生成的图片可能违反了关于青少年与儿童形象适当描绘的防护限制。如果你认为此判断有误，请重试或修改提示语。\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"upstream_text_reply\"}} | retry: HTTP 400: {\"error\":{\"message\":\"非常抱歉，生成的图片可能违反了关于青少年与儿童形象适当描绘的防护限制。如果你认为此判断有误，请重试或修改提示语。\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"upstream_text_reply\"}}"
+      "error": null
     },
     "clip4-f1": {
       "status": "ok",
