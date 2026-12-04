@@ -71,6 +71,42 @@
       ],
       "url": null,
       "error": null
+    },
+    "cu-bay": {
+      "status": "ok",
+      "model": "gpt-image-2",
+      "file": "cu-bay.png",
+      "size_bytes": 2057038,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "url": null,
+      "error": null
+    },
+    "chu-sau": {
+      "status": "ok",
+      "model": "gpt-image-2",
+      "file": "chu-sau.png",
+      "size_bytes": 2338472,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "url": null,
+      "error": null
+    },
+    "co-giao-hien": {
+      "status": "ok",
+      "model": "gpt-image-2",
+      "file": "co-giao-hien.png",
+      "size_bytes": 1736316,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "url": null,
+      "error": null
     }
   }
 }
