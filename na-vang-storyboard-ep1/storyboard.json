@@ -1,0 +1,354 @@
+{
+  "model": "gpt-image-2",
+  "frames": {
+    "clip1-f1": {
+      "status": "ok",
+      "model": "gpt-image-2",
+      "file": "clip1-f1.png",
+      "refs": [
+        "na",
+        "vang"
+      ],
+      "refs_used": [
+        "na",
+        "vang"
+      ],
+      "size_bytes": 2906949,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "url": null,
+      "error": null
+    },
+    "clip1-f2": {
+      "status": "ok",
+      "model": "gpt-image-2",
+      "file": "clip1-f2.png",
+      "refs": [
+        "na",
+        "vang"
+      ],
+      "refs_used": [
+        "na",
+        "vang"
+      ],
+      "size_bytes": 2748472,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "url": null,
+      "error": null
+    },
+    "clip1-f3": {
+      "status": "ok",
+      "model": "gpt-image-2",
+      "file": "clip1-f3.png",
+      "refs": [
+        "na",
+        "vang"
+      ],
+      "refs_used": [
+        "na",
+        "vang"
+      ],
+      "size_bytes": 2654342,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "url": null,
+      "error": null
+    },
+    "clip2-f1": {
+      "status": "ok",
+      "model": "gpt-image-2",
+      "file": "clip2-f1.png",
+      "refs": [
+        "na",
+        "di-tu"
+      ],
+      "refs_used": [
+        "na",
+        "di-tu"
+      ],
+      "size_bytes": 2450431,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "url": null,
+      "error": null
+    },
+    "clip2-f2": {
+      "status": "ok",
+      "model": "gpt-image-2",
+      "file": "clip2-f2.png",
+      "refs": [
+        "na",
+        "di-tu"
+      ],
+      "refs_used": [
+        "na",
+        "di-tu"
+      ],
+      "size_bytes": 2340174,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "url": null,
+      "error": null
+    },
+    "clip2-f3": {
+      "status": "ok",
+      "model": "gpt-image-2",
+      "file": "clip2-f3.png",
+      "refs": [
+        "na",
+        "vang"
+      ],
+      "refs_used": [
+        "na",
+        "vang"
+      ],
+      "size_bytes": 2256882,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "url": null,
+      "error": null
+    },
+    "clip3-f1": {
+      "status": "ok",
+      "model": "gpt-image-2",
+      "file": "clip3-f1.png",
+      "refs": [
+        "na"
+      ],
+      "refs_used": [
+        "na"
+      ],
+      "size_bytes": 2139253,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "url": null,
+      "error": null
+    },
+    "clip3-f2": {
+      "status": "ok",
+      "model": "gpt-image-2",
+      "file": "clip3-f2.png",
+      "refs": [
+        "na"
+      ],
+      "refs_used": [
+        "na"
+      ],
+      "size_bytes": 2161172,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "url": null,
+      "error": null
+    },
+    "clip3-f3": {
+      "status": "failed",
+      "model": "gpt-image-2",
+      "file": "clip3-f3.png",
+      "refs": [
+        "na"
+      ],
+      "refs_used": null,
+      "size_bytes": null,
+      "dimensions": null,
+      "url": null,
+      "error": "HTTP 400: {\"error\":{\"message\":\"非常抱歉，生成的图片可能违反了关于青少年与儿童形象适当描绘的防护限制。如果你认为此判断有误，请重试或修改提示语。\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"upstream_text_reply\"}} | retry: HTTP 400: {\"error\":{\"message\":\"非常抱歉，生成的图片可能违反了关于青少年与儿童形象适当描绘的防护限制。如果你认为此判断有误，请重试或修改提示语。\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"upstream_text_reply\"}}"
+    },
+    "clip4-f1": {
+      "status": "ok",
+      "model": "gpt-image-2",
+      "file": "clip4-f1.png",
+      "refs": [
+        "di-tu",
+        "na"
+      ],
+      "refs_used": [
+        "di-tu",
+        "na"
+      ],
+      "size_bytes": 2367663,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "url": null,
+      "error": null
+    },
+    "clip4-f2": {
+      "status": "ok",
+      "model": "gpt-image-2",
+      "file": "clip4-f2.png",
+      "refs": [
+        "di-tu",
+        "na"
+      ],
+      "refs_used": [
+        "di-tu",
+        "na"
+      ],
+      "size_bytes": 2418647,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "url": null,
+      "error": null
+    },
+    "clip4-f3": {
+      "status": "ok",
+      "model": "gpt-image-2",
+      "file": "clip4-f3.png",
+      "refs": [
+        "di-tu",
+        "na"
+      ],
+      "refs_used": [
+        "di-tu",
+        "na"
+      ],
+      "size_bytes": 2498860,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "url": null,
+      "error": null
+    },
+    "clip5-f1": {
+      "status": "ok",
+      "model": "gpt-image-2",
+      "file": "clip5-f1.png",
+      "refs": [
+        "na",
+        "di-tu"
+      ],
+      "refs_used": [
+        "na",
+        "di-tu"
+      ],
+      "size_bytes": 2303293,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "url": null,
+      "error": null
+    },
+    "clip5-f2": {
+      "status": "ok",
+      "model": "gpt-image-2",
+      "file": "clip5-f2.png",
+      "refs": [
+        "na"
+      ],
+      "refs_used": [
+        "na"
+      ],
+      "size_bytes": 2220379,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "url": null,
+      "error": null
+    },
+    "clip5-f3": {
+      "status": "ok",
+      "model": "gpt-image-2",
+      "file": "clip5-f3.png",
+      "refs": [
+        "vang",
+        "di-tu"
+      ],
+      "refs_used": [
+        "vang",
+        "di-tu"
+      ],
+      "size_bytes": 2596722,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "url": null,
+      "error": null
+    },
+    "clip6-f1": {
+      "status": "ok",
+      "model": "gpt-image-2",
+      "file": "clip6-f1.png",
+      "refs": [
+        "na",
+        "vang"
+      ],
+      "refs_used": [
+        "na",
+        "vang"
+      ],
+      "size_bytes": 2513490,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "url": null,
+      "error": null
+    },
+    "clip6-f2": {
+      "status": "ok",
+      "model": "gpt-image-2",
+      "file": "clip6-f2.png",
+      "refs": [
+        "na",
+        "vang"
+      ],
+      "refs_used": [
+        "na",
+        "vang"
+      ],
+      "size_bytes": 2501588,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "url": null,
+      "error": null
+    },
+    "clip6-f3": {
+      "status": "ok",
+      "model": "gpt-image-2",
+      "file": "clip6-f3.png",
+      "refs": [
+        "na",
+        "vang",
+        "di-tu"
+      ],
+      "refs_used": [
+        "na",
+        "vang",
+        "di-tu"
+      ],
+      "size_bytes": 2711972,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "url": null,
+      "error": null
+    }
+  }
+}
