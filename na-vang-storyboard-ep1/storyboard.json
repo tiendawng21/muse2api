@@ -279,14 +279,16 @@
       "model": "gpt-image-2",
       "file": "clip5-f3.png",
       "refs": [
+        "na",
         "vang",
         "di-tu"
       ],
       "refs_used": [
+        "na",
         "vang",
         "di-tu"
       ],
-      "size_bytes": 2596722,
+      "size_bytes": 2569990,
       "dimensions": [
         1024,
         1536
