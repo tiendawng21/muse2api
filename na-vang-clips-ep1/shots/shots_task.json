@@ -1,0 +1,60 @@
+{
+  "shots": [
+    {
+      "shot": "clip1-s1",
+      "task_id": "task_3b391674cb6a494ab309",
+      "status": "ok",
+      "requested_duration": 3,
+      "duration": 3,
+      "output_duration": 3.0,
+      "width": 720,
+      "height": 1280,
+      "file": "clip1-s1.mp4",
+      "size_bytes": 1580044,
+      "result_url": "/v1/media/f199a3b7122c4cdfa8c20430ed5ece2c.mp4",
+      "error": null
+    },
+    {
+      "shot": "clip1-s2",
+      "task_id": "task_50ef50b44fe441228b60",
+      "status": "ok",
+      "requested_duration": 3,
+      "duration": 3,
+      "output_duration": 10.0,
+      "width": 720,
+      "height": 1280,
+      "file": "clip1-s2.mp4",
+      "size_bytes": 4868705,
+      "result_url": "/v1/media/27bf64037c0c4a7da0917505c9f0e216.mp4",
+      "error": null
+    },
+    {
+      "shot": "clip1-s3",
+      "task_id": "task_09045a4fbd3441359222",
+      "status": "ok",
+      "requested_duration": 3,
+      "duration": 3,
+      "output_duration": 3.0,
+      "width": 720,
+      "height": 1280,
+      "file": "clip1-s3.mp4",
+      "size_bytes": 1265846,
+      "result_url": "/v1/media/c16cb0e565194da58e756ec255f27a5b.mp4",
+      "error": null
+    },
+    {
+      "shot": "clip1-s4",
+      "task_id": "task_f458ee8b5aae483baea0",
+      "status": "ok",
+      "requested_duration": 3,
+      "duration": 3,
+      "output_duration": 3.0,
+      "width": 720,
+      "height": 1280,
+      "file": "clip1-s4.mp4",
+      "size_bytes": 2311774,
+      "result_url": "/v1/media/e5d871c8e2b54969ad848c19cdd021e0.mp4",
+      "error": null
+    }
+  ]
+}
