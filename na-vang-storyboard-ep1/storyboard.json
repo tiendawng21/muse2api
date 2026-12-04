@@ -349,6 +349,158 @@
       ],
       "url": null,
       "error": null
+    },
+    "clip1-s2": {
+      "status": "ok",
+      "model": "gpt-image-2",
+      "file": "clip1-s2.png",
+      "refs": [
+        "na"
+      ],
+      "refs_used": [
+        "na"
+      ],
+      "size_bytes": 2625891,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "url": null,
+      "error": null
+    },
+    "clip2-s3": {
+      "status": "ok",
+      "model": "gpt-image-2",
+      "file": "clip2-s3.png",
+      "refs": [
+        "na",
+        "di-tu"
+      ],
+      "refs_used": [
+        "na",
+        "di-tu"
+      ],
+      "size_bytes": 2358765,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "url": null,
+      "error": null
+    },
+    "clip3-s2": {
+      "status": "ok",
+      "model": "gpt-image-2",
+      "file": "clip3-s2.png",
+      "refs": [
+        "na"
+      ],
+      "refs_used": [
+        "na"
+      ],
+      "size_bytes": 2264362,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "url": null,
+      "error": null
+    },
+    "clip4-s2": {
+      "status": "ok",
+      "model": "gpt-image-2",
+      "file": "clip4-s2.png",
+      "refs": [
+        "di-tu",
+        "na"
+      ],
+      "refs_used": [
+        "di-tu",
+        "na"
+      ],
+      "size_bytes": 2284134,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "url": null,
+      "error": null
+    },
+    "clip5-s2": {
+      "status": "ok",
+      "model": "gpt-image-2",
+      "file": "clip5-s2.png",
+      "refs": [
+        "na"
+      ],
+      "refs_used": [
+        "na"
+      ],
+      "size_bytes": 2257532,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "url": null,
+      "error": null
+    },
+    "clip6-s2": {
+      "status": "ok",
+      "model": "gpt-image-2",
+      "file": "clip6-s2.png",
+      "refs": [
+        "na",
+        "vang"
+      ],
+      "refs_used": [
+        "na",
+        "vang"
+      ],
+      "size_bytes": 2534783,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "url": null,
+      "error": null
+    }
+  },
+  "shot_map": {
+    "clip1": {
+      "S1": "clip1-f1",
+      "S2": "clip1-s2",
+      "S3": "clip1-f2",
+      "S4": "clip1-f3"
+    },
+    "clip2": {
+      "S1": "clip2-f1",
+      "S2": "clip2-f2",
+      "S3": "clip2-s3",
+      "S4": "clip2-f3"
+    },
+    "clip3": {
+      "S1": "clip3-f1",
+      "S2": "clip3-s2",
+      "S3": "clip3-f2",
+      "S4": "clip3-f3"
+    },
+    "clip4": {
+      "S1": "clip4-f1",
+      "S2": "clip4-s2",
+      "S3": "clip4-f2",
+      "S4": "clip4-f3"
+    },
+    "clip5": {
+      "S1": "clip5-f1",
+      "S2": "clip5-s2",
+      "S3": "clip5-f2",
+      "S4": "clip5-f3"
+    },
+    "clip6": {
+      "S1": "clip6-f1",
+      "S2": "clip6-s2",
+      "S3": "clip6-f2",
+      "S4": "clip6-f3"
     }
   }
 }
